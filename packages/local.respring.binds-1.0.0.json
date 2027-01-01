@@ -1,0 +1,17 @@
+{
+  "id": "local.respring.binds",
+  "name": "Respring Binds",
+  "version": "1.0.0",
+  "author": "you",
+  "description": "Привязывает Respring к комбинациям кнопок",
+  "section": "System",
+  "prefs": [
+    { "key": "bind_lock3", "title": "3x Lock -> Respring", "kind": "switch", "default": true },
+    { "key": "bind_lock2", "title": "2x Lock -> Respring", "kind": "switch", "default": false },
+    { "key": "bind_lock_volup", "title": "Lock + Vol Up -> Respring", "kind": "switch", "default": false },
+    { "key": "bind_lock_voldown", "title": "Lock + Vol Down -> Respring", "kind": "switch", "default": false },
+    { "key": "bind_lock_voldown_volup", "title": "Lock + Vol Down + Vol Up -> Respring", "kind": "switch", "default": false },
+    { "key": "bind_voldown_volup", "title": "Vol Down + Vol Up -> Respring", "kind": "switch", "default": false }
+  ],
+  "script": "(function(){\n    log('[RespringBinds] loaded');\n\n    var lockCount = 0, lockTimer = null;\n    var volUpTime = 0, volDownTime = 0;\n    var lastVolUp = 0, lastVolDown = 0;\n    var COMBO_WINDOW = 0.6;\n\n    function doRespring() {\n        log('[RespringBinds] Triggering respring');\n        var FB = cls('FBSystemService');\n        if (FB) {\n            FB.call('sharedInstance').call('exitAndRelaunch:', true);\n        } else {\n            log('[RespringBinds] FBSystemService not found');\n        }\n    }\n\n    function handleLock() {\n        var now = Date.now();\n        lockCount++;\n        if (lockTimer) clearTimeout(lockTimer);\n\n        if (lockCount === 2 && pref('bind_lock2')) {\n            doRespring();\n            lockCount = 0;\n            return;\n        }\n        if (lockCount === 3 && pref('bind_lock3')) {\n            doRespring();\n            lockCount = 0;\n            return;\n        }\n\n        if (now - volUpTime < COMBO_WINDOW * 1000 && pref('bind_lock_volup')) {\n            doRespring();\n            lockCount = 0;\n            return;\n        }\n        if (now - volDownTime < COMBO_WINDOW * 1000 && pref('bind_lock_voldown')) {\n            doRespring();\n            lockCount = 0;\n            return;\n        }\n        if (now - volDownTime < COMBO_WINDOW * 1000 && now - volUpTime < COMBO_WINDOW * 1000 && pref('bind_lock_voldown_volup')) {\n            doRespring();\n            lockCount = 0;\n            return;\n        }\n\n        lockTimer = setTimeout(function(){ lockCount = 0; }, 800);\n    }\n\n    hook('SBVolumeControl', 'increaseVolume', function(self, orig) {\n        orig.call(self);\n        volUpTime = Date.now();\n        if (Date.now() - volDownTime < COMBO_WINDOW * 1000 && pref('bind_voldown_volup')) {\n            doRespring();\n            return;\n        }\n        if (Date.now() - lockTimer < COMBO_WINDOW * 1000 && pref('bind_lock_volup')) {\n            doRespring();\n        }\n    });\n\n    hook('SBVolumeControl', 'decreaseVolume', function(self, orig) {\n        orig.call(self);\n        volDownTime = Date.now();\n        if (Date.now() - lockTimer < COMBO_WINDOW * 1000 && pref('bind_lock_voldown')) {\n            doRespring();\n        }\n    });\n\n    hook('SpringBoard', '_simulateLockButtonPress', function(self, orig) {\n        handleLock();\n        orig.call(self);\n    });\n})();"
+}
