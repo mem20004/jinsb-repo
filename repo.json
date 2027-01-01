@@ -1,8 +1,26 @@
 {
-  "name": "Simple Tweaks",
-  "identifier": "com.simple.tweaks.repo",
-  "packages": [
-    "packages/RespringBinds/package.json",
-    "packages/IslandStats/package.json"
-  ]
+ "name": "Simple Tweaks",
+ "description": "My custom jinsb tweaks collection",
+ "packages": [
+  {
+   "id": "local.respring.binds",
+   "name": "Respring Binds",
+   "version": "1.0.0",
+   "author": "mem20004",
+   "description": "Respring по комбинациям кнопок: 2x/3x Lock, Lock+Vol, VolDown+VolUp и др.",
+   "section": "System",
+   "file": "packages/local.respring.binds-1.0.0.json",
+   "sha256": ""
+  },
+  {
+   "id": "local.island.stats",
+   "name": "IslandStats",
+   "version": "1.0.0",
+   "author": "mem20004",
+   "description": "Показывает нагрузку CPU и RAM над Dynamic Island",
+   "section": "System",
+   "file": "packages/local.island.stats-1.0.0.json",
+   "sha256": ""
+  }
+ ]
 }
