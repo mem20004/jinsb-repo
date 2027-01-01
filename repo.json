@@ -1,0 +1,8 @@
+{
+  "name": "Respring Binds Source",
+  "identifier": "com.example.respringbinds.source",
+  "description": "Source for Respring Binds tweak",
+  "packages": [
+    "packages/local.respring.binds-1.0.0.json"
+  ]
+}
