@@ -9,7 +9,7 @@
    "author": "mem20004",
    "description": "Respring по комбинациям кнопок",
    "section": "System",
-   "file": "packages/local.respring.binds-1.1.0.json",
+   "file": "packages/local.respring.binds-1.0.0.json",
    "sha256": ""
   },
   {
@@ -19,7 +19,7 @@
    "author": "mem20004",
    "description": "Статистика над Dynamic Island",
    "section": "System",
-   "file": "packages/local.island.stats-1.1.0.json",
+   "file": "packages/local.island.stats-1.0.0.json",
    "sha256": ""
   }
  ]
