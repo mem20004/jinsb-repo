@@ -2,7 +2,7 @@
   "name": "Simple Tweaks",
   "identifier": "com.simple.tweaks.repo",
   "packages": [
-    "tweaks/RespringBinds/package.json",
-    "tweaks/IslandStats/package.json"
+    "packages/RespringBinds/package.json",
+    "packages/IslandStats/package.json"
   ]
 }
