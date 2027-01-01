@@ -1,0 +1,13 @@
+{
+  "id": "local.island.stats",
+  "name": "IslandStats",
+  "version": "1.0.0",
+  "author": "you",
+  "description": "CPU/RAM статистика над Dynamic Island",
+  "section": "System",
+  "prefs": [
+    { "key": "enabled", "title": "Включено", "kind": "switch", "default": true },
+    { "key": "show_cpu", "title": "Показывать CPU", "kind": "switch", "default": true },
+    { "key": "show_ram", "title": "Показывать RAM", "kind": "switch", "default": true }
+  ]
+}
