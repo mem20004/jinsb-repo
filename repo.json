@@ -1,9 +1,8 @@
 {
   "name": "Simple Tweaks",
   "identifier": "com.simple.tweaks.repo",
-  "description": "My custom jinsb tweaks collection",
   "packages": [
-    "packages/local.respring.binds-1.0.0.json",
-    "packages/local.island.stats-1.0.0.json"
+    "tweaks/RespringBinds/package.json",
+    "tweaks/IslandStats/package.json"
   ]
 }
