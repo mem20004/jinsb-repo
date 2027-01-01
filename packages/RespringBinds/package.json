@@ -1,0 +1,16 @@
+{
+  "id": "local.respring.binds",
+  "name": "Respring Binds",
+  "version": "1.0.0",
+  "author": "you",
+  "description": "Respring по комбинациям кнопок",
+  "section": "System",
+  "prefs": [
+    { "key": "bind_lock3", "title": "3x Lock -> Respring", "kind": "switch", "default": false },
+    { "key": "bind_lock2", "title": "2x Lock -> Respring", "kind": "switch", "default": false },
+    { "key": "bind_lock_volup", "title": "Lock + Vol Up -> Respring", "kind": "switch", "default": false },
+    { "key": "bind_lock_voldown", "title": "Lock + Vol Down -> Respring", "kind": "switch", "default": false },
+    { "key": "bind_lock_voldown_volup", "title": "Lock + Vol Down + Vol Up -> Respring", "kind": "switch", "default": false },
+    { "key": "bind_voldown_volup", "title": "Vol Down + Vol Up -> Respring", "kind": "switch", "default": false }
+  ]
+}
