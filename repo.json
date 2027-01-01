@@ -5,21 +5,21 @@
   {
    "id": "local.respring.binds",
    "name": "Respring Binds",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "author": "mem20004",
-   "description": "Respring по комбинациям кнопок: 2x/3x Lock, Lock+Vol, VolDown+VolUp и др.",
+   "description": "Respring по комбинациям кнопок",
    "section": "System",
-   "file": "packages/local.respring.binds-1.0.0.json",
+   "file": "packages/local.respring.binds-1.1.0.json",
    "sha256": ""
   },
   {
    "id": "local.island.stats",
    "name": "IslandStats",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "author": "mem20004",
-   "description": "Показывает нагрузку CPU и RAM над Dynamic Island",
+   "description": "Статистика над Dynamic Island",
    "section": "System",
-   "file": "packages/local.island.stats-1.0.0.json",
+   "file": "packages/local.island.stats-1.1.0.json",
    "sha256": ""
   }
  ]
